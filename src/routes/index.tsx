@@ -1,23 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SkarvoShop } from "@/components/skarvo-shop";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({ meta: [
+    { title: "SKARVO — Wear your world. Statement scarves, made in Tunisia." },
+    { name: "description", content: "Discover SKARVO's statement scarves, anime knits, football designs and everyday essentials. Made in Tunisia. Cash on delivery. Free delivery from 90 DT." },
+    { property: "og:title", content: "SKARVO — Wear your world" },
+    { property: "og:description", content: "Statement knits. Real personality. Explore the new SKARVO collection, designed in Tunisia." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: SkarvoShop,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the redesign frontend-only with a static catalog captured from the original store; checkout hands selected real variant IDs to the existing store so payments and fulfillment remain authoritative there.
+- Share shopping presentation between the home and collection routes, using semantic design tokens in the global stylesheet to keep both experiences consistent.
+- Keep bag and saved-product state in React session memory; this presentation prototype does not promise cross-session storage.
