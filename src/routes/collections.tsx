@@ -8,7 +8,9 @@ export const Route = createFileRoute("/collections")({
     { property: "og:title", content: "The full collection — AROUJA" },
     { property: "og:description", content: "Explore 28 designs. Statement scarves and everyday knits, made in Tunisia." },
     { property: "og:type", content: "website" },
+    { property: "og:image", content: "https://arouja-favorites-and-finds.lovable.app/og-image.jpg" },
     { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: "https://arouja-favorites-and-finds.lovable.app/og-image.jpg" },
   ] }),
   component: () => <AroujaShop collection />,
 });
