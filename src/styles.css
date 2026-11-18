@@ -80,8 +80,8 @@
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.91 0.19 112);
-  --primary-foreground: oklch(0.18 0 0);
+  --primary: oklch(0.55 0.22 27);
+  --primary-foreground: oklch(0.97 0.01 90);
   --secondary: oklch(0.19 0 0);
   --secondary-foreground: oklch(0.985 0.002 90);
   --muted: oklch(0.95 0.003 90);
@@ -92,7 +92,7 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.88 0.002 90);
   --input: oklch(0.88 0.002 90);
-  --ring: oklch(0.58 0.13 112);
+  --ring: oklch(0.55 0.22 27);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -172,7 +172,7 @@ body { font-family: var(--font-sans); letter-spacing: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
-::selection { background: var(--primary); color: var(--foreground); }
+::selection { background: var(--primary); color: var(--primary-foreground); }
 h1,h2,h3,p { margin: 0; }
 .skarvo-app { overflow: clip; }
 .page-container { padding-left: 4.4%; padding-right: 4.4%; max-width: 1800px; margin-inline: auto; }
@@ -234,7 +234,7 @@ h1,h2,h3,p { margin: 0; }
 .product-image-wrap:hover img { transform: scale(1.04); }
 .product-badges { position: absolute; left: 12px; top: 13px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; pointer-events: none; }
 .product-badges>span { font-size: 7px; font-weight: 700; padding: 5px 7px; }
-.badge-new { background: var(--primary); color: var(--foreground); }
+.badge-new { background: var(--primary); color: var(--primary-foreground); }
 .badge-sale { background: var(--background); color: var(--foreground); }
 .badge-ink { background: var(--secondary); color: var(--secondary-foreground); }
 .save-button { position: absolute; right: 9px; top: 8px; border-radius: 50%; width: 30px; height: 30px; background: var(--background); }
@@ -386,28 +386,38 @@ h1,h2,h3,p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
 
-/* ===== Gen Z layer: loud color, stickers, hard shadows, motion ===== */
+/* ===== Japan layer: hinomaru red, sakura, indigo, seigaiha waves, hard shadows ===== */
 :root {
-  --pop-pink: oklch(0.72 0.25 350);
-  --pop-blue: oklch(0.62 0.22 265);
-  --pop-orange: oklch(0.75 0.19 50);
+  --pop-pink: oklch(0.82 0.09 15);
+  --pop-blue: oklch(0.45 0.09 270);
+  --pop-orange: oklch(0.78 0.13 85);
   --pop-ink: oklch(0.16 0 0);
   --hard-shadow: 5px 5px 0 var(--pop-ink);
   --hard-shadow-lg: 8px 8px 0 var(--pop-ink);
+  --font-jp: "Noto Sans JP", sans-serif;
 }
 @theme inline { --color-pop-pink: var(--pop-pink); --color-pop-blue: var(--pop-blue); }
-body { background-image: radial-gradient(color-mix(in oklab, var(--pop-ink) 10%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+.jp { font-family: var(--font-jp); }
+body {
+  background-image:
+    radial-gradient(circle at 50% 120%, transparent 55%, color-mix(in oklab, var(--pop-ink) 8%, transparent) 56%, color-mix(in oklab, var(--pop-ink) 8%, transparent) 60%, transparent 61%, transparent 74%, color-mix(in oklab, var(--pop-ink) 8%, transparent) 75%, color-mix(in oklab, var(--pop-ink) 8%, transparent) 79%, transparent 80%),
+    radial-gradient(circle at 50% 120%, transparent 55%, color-mix(in oklab, var(--pop-ink) 8%, transparent) 56%, color-mix(in oklab, var(--pop-ink) 8%, transparent) 60%, transparent 61%, transparent 74%, color-mix(in oklab, var(--pop-ink) 8%, transparent) 75%, color-mix(in oklab, var(--pop-ink) 8%, transparent) 79%, transparent 80%);
+  background-size: 56px 28px;
+  background-position: 0 0, 28px 14px;
+}
 .announcement { background: var(--pop-pink); color: var(--pop-ink); font-weight: 800; border-bottom: 2px solid var(--pop-ink); }
 .site-header { border-bottom: 2px solid var(--pop-ink) !important; }
 .wordmark { font-family: var(--font-display) !important; font-weight: 900 !important; letter-spacing: -1px; }
+.wordmark-jp { font-size: 10px; font-weight: 900; letter-spacing: 2px; color: var(--primary); margin-left: 8px; align-self: center; }
 .hero-content h1 { font-weight: 900; font-size: clamp(44px, 7vw, 92px); letter-spacing: -2px; text-shadow: 4px 4px 0 var(--pop-pink); }
+.hero-jp { font-family: var(--font-jp); font-weight: 900; font-size: 15px; letter-spacing: 6px; color: var(--hero-foreground); opacity: .85; margin-top: 14px; }
 .hero-content h1>span { color: var(--primary); display: inline-block; transform: rotate(-3deg); background: var(--pop-ink); padding: 0 .15em; text-shadow: none; }
 .hero-cta, .brand-band button { border: 2px solid var(--pop-ink) !important; box-shadow: var(--hard-shadow); transition: transform .15s, box-shadow .15s; }
 .hero-cta:hover, .brand-band button:hover { transform: translate(-2px,-2px) rotate(-1deg); box-shadow: var(--hard-shadow-lg); }
 .sticker { position: absolute; z-index: 3; font-family: var(--font-display); font-weight: 900; font-size: 13px; padding: 10px 14px; border: 2px solid var(--pop-ink); box-shadow: var(--hard-shadow); color: var(--pop-ink); text-transform: uppercase; pointer-events: none; }
 .sticker-a { right: 8%; top: 14%; background: var(--primary); transform: rotate(8deg); border-radius: 999px; animation: wobble 3s ease-in-out infinite; }
 .sticker-b { right: 22%; bottom: 18%; background: var(--pop-pink); transform: rotate(-10deg); }
-.sticker-c { right: 6%; bottom: 30%; background: var(--pop-blue); color: var(--hero-foreground); width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 11px; line-height: 1.1; animation: spin 12s linear infinite; }
+.sticker-c { right: 6%; bottom: 30%; background: var(--pop-blue); color: var(--hero-foreground); width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 9px; line-height: 1.5; letter-spacing: 1px; padding: 10px; animation: spin 12s linear infinite; }
 @keyframes wobble { 50% { transform: rotate(-4deg) scale(1.06); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 .marquee { background: var(--pop-ink); color: var(--primary); border-block: 2px solid var(--pop-ink); overflow: hidden; white-space: nowrap; transform: rotate(-1.5deg); margin: 18px -2%; position: relative; z-index: 2; }
@@ -430,5 +440,5 @@ body { background-image: radial-gradient(color-mix(in oklab, var(--pop-ink) 10%,
 .vibe-check { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; align-items: center; font-family: var(--font-display); font-weight: 800; font-size: 12px; }
 .vibe-check button { border: 2px solid var(--pop-ink); background: var(--card); border-radius: 999px; padding: 8px 14px; box-shadow: 3px 3px 0 var(--pop-ink); font: inherit; transition: transform .15s; }
 .vibe-check button:hover { transform: translate(-1px,-1px) rotate(-2deg); background: var(--primary); }
-@media (max-width: 760px) { .sticker-b, .sticker-c { display: none; } .sticker-a { top: auto; bottom: 8%; right: 6%; font-size: 10px; } .marquee div { font-size: 16px; } }
+@media (max-width: 760px) { .sticker-b, .sticker-c { display: none; } .sticker-a { top: auto; bottom: 8%; right: 6%; font-size: 10px; } .marquee div { font-size: 16px; } .wordmark-jp { display: none; } }
 @media (prefers-reduced-motion: reduce) { .marquee div, .sticker, .brand-star { animation: none !important; } }

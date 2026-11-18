@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { products, categories, type Product } from "@/lib/products";
 import { checkoutUrl, deliveryCost, type BagItem } from "@/lib/bag";
-import editorial from "@/assets/skarvo-editorial.jpg";
+import editorial from "@/assets/arouja-japan-editorial.jpg";
 
 export function AroujaShop({ collection = false }: { collection?: boolean }) {
   const [category, setCategory] = useState("All");
@@ -63,7 +63,7 @@ export function AroujaShop({ collection = false }: { collection?: boolean }) {
     <div className="announcement"><span>MADE IN TUNISIA. WORN YOUR WAY.</span><span>FREE DELIVERY ON ORDERS 90 DT+ <ArrowUpRight size={13} /></span><span>CASH ON DELIVERY <Banknote size={14} /></span></div>
     <header className="site-header">
       <Button variant="ghost" size="icon" className="mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(true)}><Menu /></Button>
-      <Link to="/" className="wordmark" aria-label="AROUJA home">AROUJA<span>®</span></Link>
+      <Link to="/" className="wordmark" aria-label="AROUJA home">AROUJA<span>®</span><small className="wordmark-jp jp">アロウジャ</small></Link>
       <nav className="desktop-nav" aria-label="Main navigation"><Link to="/collections" className={collection ? "nav-active" : ""}>Shop all</Link><a href="#shop" onClick={() => { setSort("new"); setShowAll(true); }}>New arrivals <span className="nav-dot" /></a><a href="#styles">Collections <ChevronDown size={12} /></a><Button variant="ghost" onClick={() => setAboutOpen(true)}>Our story</Button></nav>
       <div className="header-actions"><span className="currency">TN / DT <ChevronDown size={11} /></span><Button variant="ghost" size="icon" aria-label="Search products" title="Search" onClick={() => setSearchOpen(true)}><Search /></Button><Button variant="ghost" size="icon" className="favorite-header" aria-label="View saved products" title="Saved products" onClick={() => { setOnlyFavorites(true); setShowAll(true); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); }}><Heart /></Button><Button variant="ghost" className="bag-button" aria-label={`Open shopping bag, ${itemCount} items`} onClick={() => setBagOpen(true)}><ShoppingBag /><span className="bag-label">Bag</span><span className="bag-count">{itemCount}</span></Button></div>
     </header>
@@ -72,10 +72,10 @@ export function AroujaShop({ collection = false }: { collection?: boolean }) {
       <section className="editorial-hero">
         <img src={editorial} alt="Streetwear editorial featuring knitted AROUJA-inspired statement scarves" width={1536} height={1024} fetchPriority="high" />
         <div className="hero-shade" />
-        <div className="hero-content"><div className="eyebrow"><span className="hero-dot" /> THE NEW SEASON / 2026</div><h1>AROUJA.<br />WEAR YOUR<br /><span>WORLD.</span></h1><p>Not just a scarf. A little bit of you.<br />Statement knits, made in Tunisia.</p><Button variant="editorial" className="hero-cta" onClick={() => browse("All")}>Find your scarf <ArrowUpRight size={19} /></Button><div className="hero-footnote">DESIGNED TO STAND OUT. MADE TO STAY WARM.</div></div>
-        <span className="sticker sticker-a">no cap, it's warm 🔥</span><span className="sticker sticker-b">main character ✦</span><span className="sticker sticker-c">MADE IN TUNISIA ★ 2026</span><div className="hero-side-label">THE EVERYDAY, REIMAGINED.</div><div className="hero-pagination"><span>01</span><div /><span>02</span><span>03</span></div><span className="hero-season">AUTUMN / WINTER ’26</span>
+        <div className="hero-content"><div className="eyebrow"><span className="hero-dot" /> 新シーズン — THE NEW SEASON / 2026</div><h1>AROUJA.<br />WEAR YOUR<br /><span>WORLD.</span></h1><div className="hero-jp">世界を着る。</div><p>Not just a scarf. A little bit of you.<br />Statement knits, made in Tunisia.</p><Button variant="editorial" className="hero-cta" onClick={() => browse("All")}>Find your scarf <ArrowUpRight size={19} /></Button><div className="hero-footnote">DESIGNED TO STAND OUT. MADE TO STAY WARM.</div></div>
+        <span className="sticker sticker-a jp">本気のぬくもり 🔥</span><span className="sticker sticker-b jp">主人公エネルギー ✦</span><span className="sticker sticker-c jp">チュニジア製 ★ 2026</span><div className="hero-side-label jp">世界を着る。チュニジア製。</div><div className="hero-pagination"><span>01</span><div /><span>02</span><span>03</span></div><span className="hero-season">AUTUMN / WINTER ’26</span>
       </section>
-<div className="marquee" aria-hidden="true"><div>{Array.from({length:2}).flatMap((_,i)=>["anime brain ✦","match day fit ★","slay the winter ☻","cash on delivery ✺","made in tunisia ✦","it's giving cozy ★"].map((t)=><span key={i+t}>{t}</span>))}</div></div><div className="marquee marquee-alt" aria-hidden="true"><div>{Array.from({length:2}).flatMap((_,i)=>["free delivery 90 DT+","28 designs","zero basic energy","wear your world","drip but warm"].map((t)=><span key={i+t}>{t} ✺</span>))}</div></div>
+<div className="marquee" aria-hidden="true"><div>{Array.from({length:2}).flatMap((_,i)=>["アニメ魂 ✦","match day fit ★","冬を制する ☻","cash on delivery ✺","チュニジア製 ✦","ぬくぬく最高 ★"].map((t)=><span key={i+t} className="jp">{t}</span>))}</div></div><div className="marquee marquee-alt" aria-hidden="true"><div>{Array.from({length:2}).flatMap((_,i)=>["送料無料 90 DT+","28 デザイン","zero basic energy","世界を着る","drip but warm"].map((t)=><span key={i+t} className="jp">{t} ✺</span>))}</div></div>
       <div className="service-strip"><div><Truck /><span>Delivered to your door<small>8 DT delivery · Free from 90 DT</small></span></div><div><Banknote /><span>Pay when it arrives<small>Cash on delivery, no worries</small></span></div><div><Globe /><span>From Tunisia, with love<small>Locally designed. Uniquely yours.</small></span></div><div className="strip-end">GOOD KNITS. GOOD ENERGY. <ArrowUpRight /></div></div>
     </>}
 
