@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SKARVO — Wear your world" },
+      { title: "AROUJA — Wear your world" },
       { name: "description", content: "Statement scarves and everyday essentials. Designed in Tunisia." },
-      { name: "author", content: "SKARVO" },
-      { property: "og:title", content: "SKARVO — Wear your world" },
+      { name: "author", content: "AROUJA" },
+      { property: "og:title", content: "AROUJA — Wear your world" },
       { property: "og:description", content: "Statement scarves and everyday essentials. Designed in Tunisia." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

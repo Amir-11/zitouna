@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { deliveryCost, checkoutUrl } from "@/lib/bag";
 
-describe("SKARVO bag", () => {
+describe("AROUJA bag", () => {
   it("charges 8 DT for delivery below 90 DT", () => {
     expect(deliveryCost(89)).toBe(8);
   });
