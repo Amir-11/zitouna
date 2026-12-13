@@ -1,5 +1,4 @@
-# SKARVO redesign
-- [x] Create an editorial design system and homepage using actual product imagery.
-- [x] Add searchable, filterable shopping and product previews.
-- [x] Add a shopping bag that hands off to SKARVO checkout.
-- [x] Verify desktop and mobile shopping flows.
+# Zitouna Sushi site
+- [x] Remove all SKARVO / Arouja branding, products and files.
+- [x] Rebuild as a Tunisian sushi restaurant (home, menu, visit info).
+- [ ] Real name, address, phone and prices — waiting on the owner.

@@ -30,6 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep the redesign frontend-only with a static catalog captured from the original store; checkout hands selected real variant IDs to the existing store so payments and fulfillment remain authoritative there.
-- Share shopping presentation between the home and collection routes, using semantic design tokens in the global stylesheet to keep both experiences consistent.
-- Keep bag and saved-product state in React session memory; this presentation prototype does not promise cross-session storage.
+- Keep the restaurant site frontend-only with the menu and contact details in one static data module, so content edits stay in one place.
+- Share the restaurant page between the home and menu routes, using semantic design tokens in the global stylesheet.
