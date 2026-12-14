@@ -31,3 +31,12 @@ export const menu: Dish[] = [
   { name: "Matcha Makroudh", description: "Semolina date pastry with a matcha honey glaze.", price: 14, category: "Desserts" },
   { name: "Mochi Bambalouni", description: "Soft mochi with orange blossom cream, sugar dusted.", price: 15, category: "Desserts" },
 ];
+
+export const WHATSAPP_NUMBER = "21600000000";
+
+export type Booking = { name: string; date: string; time: string; guests: number; note?: string };
+
+export function bookingLink(b: Booking) {
+  const text = `Hello ${RESTAURANT.name}! I'd like to book a table for ${b.guests} on ${b.date} at ${b.time}. Name: ${b.name}.${b.note ? ` Note: ${b.note}` : ""}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
