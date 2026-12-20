@@ -10,6 +10,7 @@ Web storefront for **Zitouna**, a Tunisian sushi bar in La Marsa, Tunis - fresh 
 - React, TypeScript, Vite, Tailwind CSS, TanStack Start
 - Supabase
 - Bun
+<img width="1160" height="871" alt="zitu" src="https://github.com/user-attachments/assets/7e6be92b-dee7-49f1-8b76-0838fe2e0954" />
 
 ## Local Setup
 ```bash
