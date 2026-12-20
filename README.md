@@ -1,17 +1,17 @@
 # Zitouna
 
-Vitrine web pour **Zitouna**, sushi bar tunisien a La Marsa, Tunis - poisson mediterraneen, touches d'harissa, huile d'olive et croustillant facon brik.
+Web storefront for **Zitouna**, a Tunisian sushi bar in La Marsa, Tunis - fresh Mediterranean fish, harissa accents, olive oil, and brik-style crunch.
 
-## Fonctionnalites
-- Hero editorial avec reservation de table et acces au menu
-- Navigation : Menu, Story, Book, Visit
+## Features
+- Editorial hero with table reservation and menu access
+- Navigation: Menu, Story, Book, Visit
 
-## Stack technique
+## Tech Stack
 - React, TypeScript, Vite, Tailwind CSS, TanStack Start
 - Supabase
 - Bun
 
-## Installation locale
+## Local Setup
 ```bash
 bun install
 bun run dev
